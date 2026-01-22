@@ -1,0 +1,57 @@
+MXEC Platform Deployment Guide
+
+1. PREPARATION
+   - Complete all development and testing
+   - Backup your code
+   - Export database: mysqldump -u root -p mxec_trading > mxec_backup.sql
+
+2. PRODUCTION SERVER SETUP
+   - Choose hosting with PHP 7.4+ and MySQL 5.7+
+   - Recommended: VPS with DigitalOcean, AWS, or Vultr
+   - Alternative: Shared hosting with cPanel
+
+3. SECURITY CHANGES FOR PRODUCTION
+   A. config/database.php
+      - Change database credentials
+      - Use strong passwords
+      - Use production database host
+   
+   B. admin/login.php
+      - Change default admin credentials
+      - Use strong password
+   
+   C. Enable HTTPS
+      - Get SSL certificate (Let's Encrypt is free)
+      - Force HTTPS in .htaccess
+   
+   D. File permissions
+      - Config files: 644
+      - Upload directories: 755
+      - Remove unnecessary files (setup_database.php, test.php)
+
+4. DEPLOYMENT STEPS
+   A. Upload files via FTP/SFTP or Git
+   B. Create database on production server
+   C. Import database backup
+   D. Update config/database.php with production credentials
+   E. Test all functionalities
+
+5. POST-DEPLOYMENT
+   - Monitor error logs
+   - Set up backup system
+   - Enable firewall
+   - Install security plugins
+   - Regular updates
+
+6. MAINTENANCE
+   - Daily: Check error logs
+   - Weekly: Backup database
+   - Monthly: Update dependencies
+   - Quarterly: Security audit
+
+Important Security Notes:
+1. Never use 'admin/admin123' in production
+2. Enable 2FA for admin accounts
+3. Regularly update PHP and MySQL
+4. Monitor for suspicious activities
+5. Keep regular backups
